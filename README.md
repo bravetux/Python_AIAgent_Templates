@@ -1,6 +1,6 @@
 # Python AI Agent Templates
 
-A curated index of **22 Copier templates** for building production-grade AI agent stacks: agent frameworks, supporting infrastructure, frontends, specialized agent shapes, and TypeScript counterparts.
+A curated index of **23 Copier templates** for building production-grade AI agent stacks: agent frameworks, supporting infrastructure, frontends, specialized agent shapes, TypeScript counterparts, and a multi-agent orchestrator that wires them together.
 
 Every template lives in its own repo under [`bravetux`](https://github.com/bravetux). Each ships with the same modern toolchain — `uv` (Python) or `npm`/`pnpm` (TypeScript), `ruff` / `eslint`, `pre-commit`, tests, MkDocs (Python) or vitest (TS), and Docker — so you spend your time on agent logic, not scaffolding.
 
@@ -93,6 +93,16 @@ Pick when your team / stack is **TypeScript-first**.
 
 ---
 
+## Orchestration
+
+Pick when you've already prototyped individual agents and need to **compose them** into a single pipeline.
+
+| Template | Purpose | Pick when… |
+|----------|---------|------------|
+| [`Python_AIAgent_Super_Templates`](https://github.com/bravetux/Python_AIAgent_Super_Templates) | Multi-agent orchestrator | You need to wire multiple agents (default 6, **no upper limit**) from any of the templates above into a sequential pipeline, parallel fan-out, supervisor router, or arbitrary DAG. Copier choice between in-process imports and HTTP coupling — same `flow.yaml`, two adapters. The "super" template that orchestrates instances of the other 22. |
+
+---
+
 ## How to choose
 
 Most real systems use **2–4 templates together**. A rough decision flow:
@@ -121,6 +131,9 @@ Start with a single agent framework template. The biggest splits:
 - **Voice / phone** → `python_voice_agent_template`
 - **Browser automation** → `python_browser_agent_template`
 - **Code execution / data analysis** → `python_sandboxed_codegen_template`
+
+### 5. If you have multiple agents to compose
+- **Sequential / parallel / supervisor / DAG** of any combination → `Python_AIAgent_Super_Templates`. Default 6 agent slots, no upper limit. Switches between in-process and HTTP coupling at scaffold time.
 
 ### Common stacks
 
